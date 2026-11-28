@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#9f351f" />
+    <meta name="description" content="Checklist de chargement pour les prestations tarte flambée." />
+    <title>Checklist Tarte Flambée</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Aller à la checklist</a>
+
+    <header class="app-header no-print">
+      <div class="brand">
+        <img src="./assets/icon.svg" alt="" width="46" height="46" />
+        <div>
+          <p class="eyebrow">Poivre &amp; Salé</p>
+          <h1>Checklist Tarte Flambée</h1>
+        </div>
+      </div>
+      <button id="install-button" class="button button-secondary hidden" type="button">Installer l’application</button>
+    </header>
+
+    <div class="app-shell">
+      <aside class="event-panel no-print" aria-label="Prestations">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Mes prestations</p>
+            <h2>Listes enregistrées</h2>
+          </div>
+          <button id="new-event-button" class="icon-button" type="button" aria-label="Créer une prestation" title="Nouvelle prestation">+</button>
+        </div>
+        <div id="event-list" class="event-list"></div>
+        <p class="storage-note">Enregistrement automatique sur cet appareil.</p>
+      </aside>
+
+      <main id="main-content" class="main-content">
+        <section class="print-heading" aria-hidden="true">
+          <p>Poivre &amp; Salé</p>
+          <h1 id="print-title">Checklist de chargement</h1>
+          <p id="print-meta"></p>
+        </section>
+
+        <section class="event-hero">
+          <div class="event-title-block">
+            <label for="event-name">Nom de la prestation</label>
+            <input id="event-name" class="event-name-input" type="text" maxlength="100" autocomplete="off" />
+            <div class="event-meta-grid">
+              <label>
+                <span>Date</span>
+                <input id="event-date" type="date" />
+              </label>
+              <label>
+                <span>Lieu</span>
+                <input id="event-location" type="text" maxlength="120" placeholder="Adresse ou lieu" />
+              </label>
+            </div>
+          </div>
+
+          <div class="progress-card" aria-live="polite">
+            <div class="progress-topline">
+              <span>Chargement</span>
+              <strong id="progress-percent">0 %</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Progression du chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <p id="progress-detail">0 sur 0 article chargé</p>
+          </div>
+        </section>
+
+        <section class="toolbar no-print" aria-label="Actions de la checklist">
+          <div class="toolbar-primary">
+            <button id="duplicate-button" class="button button-secondary" type="button">Dupliquer</button>
+            <button id="export-button" class="button button-secondary" type="button">Exporter</button>
+            <button id="import-button" class="button button-secondary" type="button">Importer</button>
+            <input id="import-file" class="visually-hidden" type="file" accept="application/json,.json" />
+            <button id="print-button" class="button button-primary" type="button">Imprimer</button>
+            <button id="delete-event-button" class="button button-danger-text" type="button">Supprimer</button>
+          </div>
+
+          <div class="toolbar-filters">
+            <label class="search-field">
+              <span class="visually-hidden">Rechercher un article</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Rechercher un article…" autocomplete="off" />
+            </label>
+            <div id="filter-buttons" class="filter-group" aria-label="Filtrer les articles">
+              <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Tous</button>
+              <button class="filter-button" type="button" data-filter="remaining" aria-pressed="false">À charger</button>
+              <button class="filter-button" type="button" data-filter="loaded" aria-pressed="false">Chargés</button>
+              <button class="filter-button" type="button" data-filter="optional" aria-pressed="false">Non prévus</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="checklist" class="checklist" aria-label="Matériel à charger"></section>
+
+        <section class="event-notes no-print">
+          <label for="event-notes">Notes générales</label>
+          <textarea id="event-notes" rows="3" maxlength="1500" placeholder="Accès, horaires, consignes particulières…"></textarea>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="event-dialog">
+      <form id="event-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Nouvelle liste</p>
+            <h2>Créer une prestation</h2>
+          </div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">×</button>
+        </div>
+        <label>
+          <span>Nom de la prestation</span>
+          <input id="new-event-name" type="text" required maxlength="100" placeholder="Ex. Mariage Martin" />
+        </label>
+        <label>
+          <span>Date</span>
+          <input id="new-event-date" type="date" required />
+        </label>
+        <div class="dialog-actions">
+          <button class="button button-secondary" type="button" data-close-dialog>Annuler</button>
+          <button class="button button-primary" type="submit">Créer la liste</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <template id="item-template">
+      <article class="item-card">
+        <label class="loaded-control">
+          <input class="loaded-input" type="checkbox" />
+          <span class="loaded-box" aria-hidden="true">✓</span>
+          <span class="loaded-label">Chargé</span>
+        </label>
+        <div class="item-main">
+          <div class="item-title-row">
+            <input class="item-name" type="text" maxlength="120" aria-label="Nom de l’article" />
+            <label class="planned-toggle no-print">
+              <input class="planned-input" type="checkbox" />
+              <span>À prévoir</span>
+            </label>
+          </div>
+          <div class="item-fields">
+            <label>
+              <span>Quantité</span>
+              <input class="item-quantity" type="text" maxlength="30" placeholder="1" />
+            </label>
+            <label>
+              <span>Attribué à</span>
+              <input class="item-assignee" type="text" maxlength="80" placeholder="Prénom" />
+            </label>
+            <label class="item-note-label">
+              <span>Note</span>
+              <input class="item-note" type="text" maxlength="250" placeholder="Détail utile" />
+            </label>
+          </div>
+        </div>
+        <button class="delete-item-button no-print" type="button" aria-label="Supprimer cet article" title="Supprimer">×</button>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
